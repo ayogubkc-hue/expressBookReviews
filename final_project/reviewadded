@@ -1,3 +1,6 @@
-Command: curl -X PUT "http://localhost:5000/customer/auth/review/1?review=Excellent%20book" -b cookies.txt
+]633;E;{ echo "Command: curl -X PUT \\"http://localhost:5000/customer/auth/review/1?review=Excellent%20book\\" -b cookies.txt"\x3b echo "Output:"\x3b curl -X PUT "http://localhost:5000/customer/auth/review/1?review=Excellent%20book" -b cookies.txt\x3b  echo ""\x3b echo "Command: curl -X GET http://localhost:5000/review/1"\x3b echo "Output:"\x3b curl -X GET http://localhost:5000/review/1\x3b } > reviewadded;cd941299-a156-4509-afd7-dcf49e1c6c82]633;CCommand: curl -X PUT "http://localhost:5000/customer/auth/review/1?review=Excellent%20book" -b cookies.txt
 Output:
 {"message":"Review successfully added or updated"}
+Command: curl -X GET http://localhost:5000/review/1
+Output:
+{"testuser":"Excellent book"}
