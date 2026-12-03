@@ -10,8 +10,20 @@ app.use(express.json());
 
 app.use("/customer",session({secret:"fingerprint_customer",resave: true, saveUninitialized: true}))
 
-app.use("/customer/auth/*", function auth(req,res,next){
-//Write the authenication mechanism here
+app.use("/customer/auth/*", function auth(req, res, next) {
+    const token = req.session.authorization?.accessToken;
+
+    if (!token) {
+        return res.status(401).json({ message: "Unauthorized. Please login first." });
+    }
+
+    try {
+        const verified = jwt.verify(token, "access_secret_key");
+        req.user = verified;
+        next();
+    } catch (error) {
+        return res.status(403).json({ message: "Invalid or expired token" });
+    }
 });
  
 const PORT =5000;
